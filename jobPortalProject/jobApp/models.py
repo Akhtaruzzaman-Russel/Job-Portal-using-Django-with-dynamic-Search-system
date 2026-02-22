@@ -42,6 +42,9 @@ class JobseekerProfileModel(models.Model):
 class jobCategoryModel(models.Model):
     category_name=models.CharField(max_length=100, null=True)
     description=models.TextField(null=True)
+
+    def __str__(self):
+        return f'{self.category_name}'
     
 
 class jobPostModel(models.Model):
@@ -54,7 +57,7 @@ class jobPostModel(models.Model):
 
     posted_by=models.ForeignKey(RecruitersProfileModel, on_delete=models.CASCADE, null=True, related_name='job_posts')
     job_type=models.CharField(choices=JOB_TYPE_CHOICES, max_length=20, null=True)
-    title=models.TextField(max_length=200, null=True)
+    title=models.CharField(max_length=200, null=True)
     openings=models.PositiveIntegerField(null=True)
     category=models.ForeignKey(jobCategoryModel, on_delete=models.CASCADE, null=True, related_name='job_category')
     job_description=models.TextField(null=True)
@@ -69,12 +72,14 @@ class jobApplicantModel(models.Model):
     STATUS=[
         ('Pending', 'Pending'),
         ('Shortlisted', 'Shortlisted'),
-        ('Corfirmed', 'Corfirmed'),
+        ('Confirmed', 'Confirmed'),
         ('Rejected', 'Rejected'),
     ]
     status=models.CharField(choices=STATUS, max_length=20, null=True)
     applicant=models.ForeignKey(AuthUserModel, on_delete=models.CASCADE, null=True, related_name='applicant_job')
     job=models.ForeignKey(jobPostModel, on_delete=models.CASCADE, null=True, related_name='applied_job')
+    resume=models.FileField(upload_to='Media/Resume/', null=True)
+    year_of_experience=models.PositiveIntegerField(null=True)
     applied_at=models.DateField(auto_now_add=True, null=True)
 
     def __str__(self):

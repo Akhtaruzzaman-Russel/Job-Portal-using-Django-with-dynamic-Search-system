@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Applicants Management</h2>
+
+{% for app in applications %}
+<div class="card">
+    <h3>{{ app.job.title }}</h3>
+    <p><strong>Applicant:</strong> {{ app.applicant.display_name }}</p>
+    <p><strong>Email:</strong> {{ app.applicant.email }}</p>
+    <p><strong>Status:</strong> {{ app.status }}</p>
+
+    <a href="{% url 'change_status' app.id 'Shortlisted' %}">
+        <button>Shortlist</button>
+    </a>
+
+    <a href="{% url 'change_status' app.id 'Confirmed' %}">
+        <button>Confirm</button>
+    </a>
+
+    <a href="{% url 'change_status' app.id 'Rejected' %}">
+        <button>Reject</button>
+    </a>
+</div>
+{% empty %}
+<p>No applicants yet.</p>
+{% endfor %}
+
+{% endblock %}

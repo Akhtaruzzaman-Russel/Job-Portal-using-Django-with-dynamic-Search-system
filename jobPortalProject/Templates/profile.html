@@ -137,36 +137,38 @@
         <!-- Jobseeker Profile -->
         {% if request.user.user_type == "Jobseeker" %}
 
-        <div class="profile-card">
-            <h3>Professional Information</h3>
-            <p><strong>Skills:</strong> {{ request.user.jobseeker_profile.skill_set }}</p>
-            <p><strong>Bio:</strong> {{ request.user.jobseeker_profile.bio }}</p>
-            <p><strong>Phone:</strong> {{ request.user.jobseeker_profile.phone_number }}</p>
+            <div class="profile-card">
+                <h3>Professional Information</h3>
+                <p><strong>Skills:</strong> {{ request.user.jobseeker_profile.skill_set }}</p>
+                <p><strong>Bio:</strong> {{ request.user.jobseeker_profile.bio }}</p>
+                <p><strong>Phone:</strong> {{ request.user.jobseeker_profile.phone_number }}</p>
 
-            {% if request.user.jobseeker_profile.linkedin_url %}
-                <p><strong>LinkedIn:</strong> 
-                    <a href="{{ request.user.jobseeker_profile.linkedin_url }}" target="_blank">
-                        View Profile
-                    </a>
-                </p>
-            {% endif %}
+                {% if request.user.jobseeker_profile.linkedin_url %}
+                    <p><strong>LinkedIn:</strong> 
+                        <a href="{{ request.user.jobseeker_profile.linkedin_url }}" target="_blank">
+                            View Profile
+                        </a>
+                    </p>
+                {% endif %}
 
-            {% if request.user.jobseeker_profile.portfolio_url %}
-                <p><strong>Portfolio:</strong> 
-                    <a href="{{ request.user.jobseeker_profile.portfolio_url }}" target="_blank">
-                        Visit Portfolio
-                    </a>
-                </p>
-            {% endif %}
 
-            {% if request.user.jobseeker_profile.resume %}
-                <p><strong>Resume:</strong> 
-                    <a href="{{ request.user.jobseeker_profile.resume.url }}" target="_blank">
-                        Download Resume
-                    </a>
-                </p>
-            {% endif %}
-        </div>
+                {% if request.user.jobseeker_profile.portfolio_url %}
+                    <p><strong>Portfolio:</strong> 
+                        <a href="{{ request.user.jobseeker_profile.portfolio_url }}" target="_blank">
+                            Visit Portfolio
+                        </a>
+                    </p>
+                {% endif %}
+
+
+                {% if request.user.jobseeker_profile.resume %}
+                    <p><strong>Resume:</strong> 
+                        <a href="{{ request.user.jobseeker_profile.resume.url }}" target="_blank">
+                            Download Resume
+                        </a>
+                    </p>
+                {% endif %}
+            </div>
 
         {% endif %}
 

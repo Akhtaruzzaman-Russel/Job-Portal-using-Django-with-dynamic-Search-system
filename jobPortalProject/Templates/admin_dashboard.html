@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Admin Dashboard Analytics</h2>
+
+<div class="card">
+    <p>Total Users: {{ total_users }}</p>
+    <p>Total Recruiters: {{ total_recruiters }}</p>
+    <p>Total Jobseekers: {{ total_jobseekers }}</p>
+    <p>Total Jobs: {{ total_jobs }}</p>
+    <p>Total Applications: {{ total_applications }}</p>
+</div>
+
+{% endblock %}

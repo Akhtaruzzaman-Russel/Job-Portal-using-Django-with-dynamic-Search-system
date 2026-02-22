@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.table-container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+table th{
+    background:#1e293b;
+    color:white;
+}
+
+.add-btn{
+    display:inline-block;
+    margin-bottom:15px;
+    padding:8px 15px;
+    background:#2563eb;
+    color:white;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.add-btn:hover{
+    background:#1e40af;
+}
+</style>
+
+<div class="table-container">
+
+    <h2>Category List</h2>
+
+    <a href="{% url 'add_category' %}" class="add-btn">+ Add Category</a>
+
+    <table>
+        <tr>
+            <th>SL</th>
+            <th>Category Name</th>
+            <th>Description</th>
+        </tr>
+
+        {% for category in categories %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ category.category_name }}</td>
+            <td>{{ category.description }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="text-align:center;">No Category Found</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

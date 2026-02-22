@@ -1,22 +1,123 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h2>Available Jobs</h2>
+<style>
+.job-container{
+    max-width:1000px;
+    margin:40px auto;
+}
 
-{% for job in jobs %}
-<div class="card">
-    <h3>{{ job.title }}</h3>
-    <p><strong>Company:</strong> {{ job.recruiter.display_name }}</p>
-    <p><strong>Openings:</strong> {{ job.openings }}</p>
-    <p>{{ job.description|truncatewords:20 }}</p>
-    <p><strong>Skills:</strong> {{ job.skills_required }}</p>
+.job-card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+}
+
+.job-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.job-header h3{
+    margin:0;
+}
+
+.badge{
+    padding:5px 10px;
+    background:#2563eb;
+    color:white;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.job-meta{
+    margin:15px 0;
+    font-size:14px;
+    color:#555;
+}
+
+.job-meta span{
+    margin-right:15px;
+}
+
+.apply-btn{
+    padding:8px 18px;
+    background:#16a34a;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.apply-btn:hover{
+    background:#15803d;
+}
+</style>
+
+<div class="job-container">
+
+    <h2>Available Jobs</h2>
+
+    {% for job in job_data %}
+    <div class="job-card">
+
+        <div class="job-header">
+            <h3>{{ job.title }}</h3>
+            <span class="badge">{{ job.get_job_type_display }}</span>
+        </div>
+
+        <div class="job-meta">
+            <span><strong>Company:</strong> {{ job.posted_by.company_name }}</span>
+            <span><strong>Category:</strong> {{ job.category.category_name }}</span>
+            <span><strong>Openings:</strong> {{ job.openings }}</span>
+        </div>
+
+        <p>{{ job.job_description|truncatewords:25 }}</p>
+
+        <div class="job-meta">
+            <span><strong>Skills:</strong> {{ job.skill_set }}</span>
+        </div>
+
+        <div class="job-meta">
+            <span><strong>Salary:</strong> {{ job.salary }}</span>
+            <span><strong>Deadline:</strong> {{ job.deadline }}</span>
+            <span><strong>Posted:</strong> {{ job.posted_at }}</span>
+        </div>
+
+{% if request.user.user_type == 'Recruiters' and job.posted_by.recruiter == request.user %}
+
+    <a href="{% url 'edit_job' job.id %}">
+        <button class="edit-btn">Edit Job</button>
+    </a>
+
+    <a href="{% url 'delete_job' job.id %}">
+        <button class="delete-btn">Delete Job</button>
+    </a>
+
+{% elif request.user.user_type == 'Jobseeker' %}
 
     <a href="{% url 'apply_job' job.id %}">
-        <button>Apply Now</button>
+        <button class="apply-btn">Apply Now</button>
     </a>
+
+{% endif %}
+
+
+
+
+    </div>
+    {% empty %}
+    <p>No jobs available.</p>
+    {% endfor %}
+
 </div>
-{% empty %}
-<p>No jobs available.</p>
-{% endfor %}
 
 {% endblock %}

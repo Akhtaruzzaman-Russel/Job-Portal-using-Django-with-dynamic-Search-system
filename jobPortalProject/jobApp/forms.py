@@ -14,3 +14,20 @@ class JobseekerProfileForm(forms.ModelForm):
         model = JobseekerProfileModel
         fields = '__all__'
         exclude = ['seeker']
+
+
+class jobPostForm(forms.ModelForm):
+    class Meta:
+        model = jobPostModel
+        fields = '__all__'
+        exclude =['posted_by', 'is_published']
+        widgets = {
+            'deadline': forms.DateInput(attrs={'type': 'date'})
+        }
+
+
+class jobApplicantForm(forms.ModelForm):
+    class Meta:
+        model = jobApplicantModel
+        fields = '__all__'
+        exclude = ['applicant', 'status', 'job']

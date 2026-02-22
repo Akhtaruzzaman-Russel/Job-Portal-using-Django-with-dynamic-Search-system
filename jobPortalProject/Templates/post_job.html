@@ -4,9 +4,9 @@
 <div class="card">
 <h2>Post a Job</h2>
 
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     {% csrf_token %}
-    {{ form.as_p }}
+    {{ job_form_data.as_p }}
     <button type="submit">Post Job</button>
 </form>
 

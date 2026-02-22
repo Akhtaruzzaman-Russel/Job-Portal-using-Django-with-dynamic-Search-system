@@ -11,8 +11,10 @@
 {% if request.user.user_type == "Recruiters" %}
 
 <div class="card">
-    <a href=""><button>Post New Job</button></a>
+    <a href="{% url 'job_post' %}"><button>Post New Job</button></a>
     <a href=""><button>Skill Matched Candidates</button></a>
+    <a href="{% url 'job_list' %}"><button>My Created Job</button></a>
+
 </div>
 
 {% comment %} <div class="card">
@@ -24,7 +26,7 @@
 
 {% elif request.user.user_type == "Jobseeker" %}
 <div class="card">
-    <a href=""><button>Browse Jobs</button></a>
+    <a href="{% url 'job_list' %}"><button>Browse Jobs</button></a>
     <a href=""><button>Matched Jobs</button></a>
 </div>
 
