@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Skill Matched Jobs</h2>
+
+{% for job in jobs %}
+<div class="card">
+    <h3>{{ job.title }}</h3>
+    <p>{{ job.description|truncatewords:15 }}</p>
+    <p><strong>Skills Required:</strong> {{ job.skills_required }}</p>
+</div>
+{% empty %}
+<p>No matched jobs found.</p>
+{% endfor %}
+
+{% endblock %}

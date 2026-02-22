@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Available Jobs</h2>
+
+{% for job in jobs %}
+<div class="card">
+    <h3>{{ job.title }}</h3>
+    <p><strong>Company:</strong> {{ job.recruiter.display_name }}</p>
+    <p><strong>Openings:</strong> {{ job.openings }}</p>
+    <p>{{ job.description|truncatewords:20 }}</p>
+    <p><strong>Skills:</strong> {{ job.skills_required }}</p>
+
+    <a href="{% url 'apply_job' job.id %}">
+        <button>Apply Now</button>
+    </a>
+</div>
+{% empty %}
+<p>No jobs available.</p>
+{% endfor %}
+
+{% endblock %}

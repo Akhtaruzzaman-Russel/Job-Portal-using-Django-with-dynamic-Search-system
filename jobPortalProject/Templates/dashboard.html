@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% include "message.html" %}
+
+<div class="card">
+<h2>Welcome, {{ request.user.display_name }}</h2>
+<p>User Type: <strong>{{ request.user.user_type }}</strong></p>
+</div>
+
+{% if request.user.user_type == "Recruiters" %}
+
+<div class="card">
+    <a href=""><button>Post New Job</button></a>
+    <a href=""><button>Skill Matched Candidates</button></a>
+</div>
+
+{% comment %} <div class="card">
+    <a href="{% url 'post_job' %}"><button>Post New Job</button></a>
+    <a href="{% url 'skill_match' %}"><button>Skill Matched Candidates</button></a>
+</div> {% endcomment %}
+
+
+
+{% elif request.user.user_type == "Jobseeker" %}
+<div class="card">
+    <a href=""><button>Browse Jobs</button></a>
+    <a href=""><button>Matched Jobs</button></a>
+</div>
+
+
+{% comment %} <div class="card">
+    <a href="{% url 'job_list' %}"><button>Browse Jobs</button></a>
+    <a href="{% url 'skill_match' %}"><button>Matched Jobs</button></a>
+</div> {% endcomment %}
+
+
+{% endif %}
+
+{% endblock %}
