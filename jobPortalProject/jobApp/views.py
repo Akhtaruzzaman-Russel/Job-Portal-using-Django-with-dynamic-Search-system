@@ -3,6 +3,8 @@ from django.contrib import messages
 from django.contrib.auth import login, logout, authenticate , update_session_auth_hash 
 from django.contrib.auth.decorators import login_required
 
+from django.db.models import Q
+
 from .forms import *
 
 from .models import *
@@ -223,7 +225,6 @@ def edit_job(req, job_id):
     }
 
 
-
     return render(req, "edit_job.html", context)
 
 
@@ -283,7 +284,57 @@ def applied_job_list(req):
 
 
 
+# Search Method 
 
+def job_search(req):
+    query_keyword = req.GET.get("query_keyword")
+
+    job_data = jobPostModel.objects.all()
+
+    if query_keyword:
+        job_data = job_data.filter(
+            Q(title__icontains=query_keyword) |
+            Q(job_type__icontains=query_keyword) |
+            Q(skill_set__icontains=query_keyword) |
+            Q(category__category_name__icontains=query_keyword)
+        )
+    if not job_data or not query_keyword:
+        messages.warning(req, "Result Not Found")
+        job_data=jobPostModel.objects.none()
+
+    context = {
+        "job_data": job_data
+    }
+
+    return render(req, "job_list.html", context)
+
+# def job_search(req):
+#     if req.method == "GET":
+#         query_keyword=req.GET.get("query_keyword")
+
+#         job_data=jobPostModel.objects.filter(
+#             Q(title__icontains = query_keyword) |
+#             Q(job_type__icontains = query_keyword) |
+#             Q(category__icontains = query_keyword)
+#         )
+
+#     context={
+#         'job_data':job_data
+#     }
+
+#     return render(req, "job_list.html", context)
+
+
+def applicants_list(req, job_id):
+    job_data = jobPostModel.objects.get(id = job_id)
+    applicants_data=jobApplicantModel.objects.filter(job = job_data)
+
+    context={
+        'applicants_data':applicants_data,
+        'job_data':job_data
+    }
+
+    return render(req, "applicants_list.html", context)
 
 
 @login_required

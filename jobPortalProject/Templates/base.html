@@ -58,6 +58,13 @@
             cursor:pointer;
         }
 
+        .delete-btn{
+            background:red;
+        }
+        .applicant-btn{
+            background:green;
+        }
+
         button:hover{
             background:#1e40af;
         }
@@ -73,13 +80,51 @@
         .error{
             color:red;
         }
+
+
+        {% comment %} Search Bar {% endcomment %}
+
+        .nav-search{
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+    .nav-search input{
+        width:200px;
+        padding:6px 10px;
+        border-radius:20px;
+        border:none;
+        outline:none;
+    }
+
+    .nav-search button{
+        padding:6px 14px;
+        border-radius:20px;
+        background:#16a34a;
+    }
+
+    .nav-search button:hover{
+        background:#15803d;
+    }
     </style>
 </head>
 
 <body>
 
 <div class="navbar">
+
     <div><strong>NSDA Job Portal</strong></div>
+
+    <!-- 🔍 Search Bar -->
+
+    <form method="GET" action="{% url 'job_search' %}" class="nav-search">
+        {% csrf_token %}
+
+        <input type="text" name="query_keyword" placeholder="Search jobs..." value="{{ request.GET.query_keyword }}">
+        <button type="submit">Search</button>
+    </form>
+
     <div>
 
         {% if request.user.is_authenticated %}
@@ -89,12 +134,12 @@
             <a href="{% url 'Logout' %}">Logout</a>
 
             {% if request.user.user_type == 'Recruiters' %}
+                <a href="{% url 'category_list' %}">Category List</a>
+                <a href="{% url 'job_post' %}">Add Job</a>
+            {% endif %}
 
-            <a href="{% url 'category_list' %}">Category List</a>
-            <a href="{% url 'job_post' %}">Add Job</a>
-
-            
-            
+            {% if request.user.user_type == 'Jobseeker' %}
+                <a href="{% url 'applied_job_list' %}">Applied Job</a>
             {% endif %}
 
         {% else %}
@@ -103,6 +148,7 @@
         {% endif %}
 
     </div>
+
 </div>
 
 <div class="container">

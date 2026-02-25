@@ -15,7 +15,9 @@ urlpatterns = [
 
     path('job-post/', job_post, name='job_post'),
     path('job-list/', job_list, name='job_list'),
+    path('job_search/', job_search, name='job_search'),
     path('apply_job/<str:job_id>', apply_job, name='apply_job'),
+    path('applicants_list/<str:job_id>', applicants_list, name='applicants_list'),
     path('applied_job_list', applied_job_list, name='applied_job_list'),
     path('edit_job/<str:job_id>', edit_job, name='edit_job'),
     path('delete_job/<str:job_id>', delete_job, name='delete_job'),

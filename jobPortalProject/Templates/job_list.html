@@ -66,6 +66,8 @@
 
     <h2>Available Jobs</h2>
 
+    {% include "message.html" %}
+
     {% for job in job_data %}
     <div class="job-card">
 
@@ -101,6 +103,11 @@
     <a href="{% url 'delete_job' job.id %}">
         <button class="delete-btn">Delete Job</button>
     </a>
+
+    <a href="{% url 'applicants_list' job.id %}">
+        <button class="applicant-btn">Applicants</button>
+    </a>
+
 
 {% elif request.user.user_type == 'Jobseeker' %}
 
