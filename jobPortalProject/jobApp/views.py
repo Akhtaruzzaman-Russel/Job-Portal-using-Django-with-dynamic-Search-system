@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 
 from django.db.models import Q
 
-from .forms import *
+from jobApp.forms import *
 
 from .models import *
 
@@ -74,7 +74,7 @@ def login_page(req):
 
 
 
-
+@login_required
 def Logout(req):
     logout(req)
     messages.success(req, "Logout Success")
@@ -206,33 +206,39 @@ def job_list(req):
     return render(req, "job_list.html", context)
 
 
+@login_required
 def edit_job(req, job_id):
-    job_data=jobPostModel.objects.get(id=job_id)
+    job_data = jobPostModel.objects.get(id=job_id)
+
+    if job_data.posted_by.recruiter != req.user:
+        return redirect("Dashboard_page")
 
     if req.method == "POST":
-        job_form_data=jobPostForm(req.POST, instance=job_data)
+        job_form_data = jobPostForm(req.POST, instance=job_data)
         if job_form_data.is_valid():
-            job_form_data=job_form_data.save(commit=False)
             job_form_data.save()
-            messages.success(req, "Category Update Successfully")
+            messages.success(req, "Job Updated Successfully")
             return redirect("job_list")
 
+    job_form_data = jobPostForm(instance=job_data)
 
-    job_form_data=jobPostForm(instance=job_data)
-
-    context = {
-        'job_form_data':job_form_data
-    }
+    return render(req, "edit_job.html", {"job_form_data": job_form_data})
 
 
-    return render(req, "edit_job.html", context)
-
-
-
+@login_required
 def delete_job(req, job_id):
+    job_data = jobPostModel.objects.get(id=job_id)
 
-    return render(req, "delete_job.html")
+    if job_data.posted_by.recruiter != req.user:
+        return redirect("Dashboard_page")
 
+    job_data.delete()
+    messages.success(req, "Job Deleted Successfully")
+
+    return redirect("job_list")
+
+
+@login_required
 def apply_job(req, job_id):
     current_user = req.user
     job_data = jobPostModel.objects.get(id=job_id)
@@ -298,9 +304,9 @@ def job_search(req):
             Q(skill_set__icontains=query_keyword) |
             Q(category__category_name__icontains=query_keyword)
         )
-    if not job_data or not query_keyword:
-        messages.warning(req, "Result Not Found")
-        job_data=jobPostModel.objects.none()
+
+        if not job_data.exists():
+            messages.warning(req, "Result Not Found")
 
     context = {
         "job_data": job_data
@@ -324,7 +330,7 @@ def job_search(req):
 
 #     return render(req, "job_list.html", context)
 
-
+@login_required
 def applicants_list(req, job_id):
     job_data = jobPostModel.objects.get(id = job_id)
     applicants_data=jobApplicantModel.objects.filter(job = job_data)
@@ -379,8 +385,33 @@ def withdraw_application(req, app_id):
     messages.success(req, "Application Withdrawn Successfully")
     return redirect("applied_job_list")
 
+@login_required
+def skill_match(req):
+
+    user_skills = req.user.jobseeker_profile.skill_set
+    seeker_skill=[]
+    # print("User Skill:", user_skills)
+    for skills in user_skills.split():
+        clean_skill = skills.strip()
+        seeker_skill.append(clean_skill)
+
+    query = Q()
 
 
+    for skills in seeker_skill:
+        query |= Q(skill_set__icontains=skills)
+
+        job_data=jobPostModel.objects.filter(query).distinct()
+        
+    context={
+        'job_data':job_data
+    }
+
+
+    return render(req, "skill_match.html", context)
+
+
+@login_required
 def admin_dashboard(req):
 
     total_users = AuthUserModel.objects.count()

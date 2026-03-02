@@ -25,5 +25,7 @@ urlpatterns = [
     path('recruiter_applicants/', recruiter_applicants, name='recruiter_applicants'),
     path('change_status/<int:app_id>/<str:status>/', change_status, name='change_status'),
     path('admin_dashboard/', admin_dashboard, name='admin_dashboard'),
+    path('skill_match/', skill_match, name='skill_match'),
+
 
 ]

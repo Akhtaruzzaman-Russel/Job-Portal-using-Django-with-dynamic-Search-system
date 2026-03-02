@@ -83,5 +83,5 @@ class jobApplicantModel(models.Model):
     applied_at=models.DateField(auto_now_add=True, null=True)
 
     def __str__(self):
-        return f'{self.applicant.display_name}-{self.job.title}'
+        return f'{self.applicant.display_name}-{self.job.title}' 
 

@@ -27,7 +27,7 @@
 {% elif request.user.user_type == "Jobseeker" %}
 <div class="card">
     <a href="{% url 'job_list' %}"><button>Browse Jobs</button></a>
-    <a href=""><button>Matched Jobs</button></a>
+    <a href="{% url 'skill_match' %}"><button>Matched Jobs</button></a>
 </div>
 
 
